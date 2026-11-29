@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        Twitter Click'n'Save
-// @version     1.31.1-2026.11.29
+// @version     1.31.2-2026.11.29
 // @namespace   gh.alttiri
 // @description Add buttons to download images and videos in Twitter, also does some other enhancements.
 // @match       https://twitter.com/*
@@ -1954,7 +1954,10 @@ function hoistTweet() {
                 return new URL(wrapper.getAttribute("data-href"), location.origin).href;
             }
 
-            // Otherwise `Tweet.getUrl()` is used (the tweet element, or `location.href` for an opened image).
+            if (location.pathname.includes("/status/")) {
+                return location.href;
+            }
+
             return null;
         }
 
