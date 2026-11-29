@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        Twitter Click'n'Save
-// @version     1.31.0-2026.11.25
+// @version     1.31.1-2026.11.29
 // @namespace   gh.alttiri
 // @description Add buttons to download images and videos in Twitter, also does some other enhancements.
 // @match       https://twitter.com/*
@@ -1936,9 +1936,11 @@ function hoistTweet() {
             }
 
             // New DOM: the link to the tweet is a sibling (an overlay) inside the media container.
+            // Only the direct children are checked. A deep search can find a link of a quoted tweet
+            // for the media of the main tweet, and the API response for the quoted tweet has no media of the main one.
             let node = innerElem.parentElement;
             for (let depth = 0; node && depth < 8; depth++, node = node.parentElement) {
-                const link = node.querySelector(`a[href*="/status/"]`);
+                const link = node.querySelector(`:scope > a[href*="/status/"]`);
                 if (link) {
                     return link.href;
                 }
@@ -1952,10 +1954,7 @@ function hoistTweet() {
                 return new URL(wrapper.getAttribute("data-href"), location.origin).href;
             }
 
-            if (location.pathname.includes("/status/")) {
-                return location.href;
-            }
-
+            // Otherwise `Tweet.getUrl()` is used (the tweet element, or `location.href` for an opened image).
             return null;
         }
 
