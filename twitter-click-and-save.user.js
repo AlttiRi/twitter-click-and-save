@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        Twitter Click'n'Save
-// @version     1.32.1-2026.12.25
+// @version     1.32.2-2026.12.25
 // @namespace   gh.alttiri
 // @description Add buttons to download images and videos in Twitter, also does some other enhancements.
 // @match       https://twitter.com/*
@@ -1823,6 +1823,8 @@ div[aria-label="${labelText}"]:hover .ujs-btn-download,
 
     bottom: 3px;
     right: 3px;
+
+    z-index: 11;
 }
 .ujs-btn-download[data-is-multi-media] .ujs-dot.ujs-back {
     bottom: 4px;
